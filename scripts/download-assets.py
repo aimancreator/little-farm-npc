@@ -3,6 +3,7 @@ import concurrent.futures, pathlib, urllib.request, zipfile, shutil
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 DEST=ROOT/'dist/assets'
 files={
+'models/Adventurer.gltf':'https://raw.githubusercontent.com/agentkaerf/FreeModels/main/Ultimate%20Modular%20Men-%20Feb%202022/Individual%20Characters/glTF/Adventurer.gltf',
  'models/Farmer.gltf':'https://raw.githubusercontent.com/agentkaerf/FreeModels/main/Ultimate%20Modular%20Men-%20Feb%202022/Individual%20Characters/glTF/Farmer.gltf',
 'licenses/quaternius-characters.txt':'https://raw.githubusercontent.com/agentkaerf/FreeModels/main/Ultimate%20Modular%20Men-%20Feb%202022/License.txt',
 'vendor/three.module.js':'https://unpkg.com/three@0.180.0/build/three.module.js',

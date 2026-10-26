@@ -1,6 +1,6 @@
 # Little Farm
 
-A Three.js farm prototype for a Meta hackathon NPC game. This first milestone is playable without credentials: downloaded farm models, an animated farmer, wandering chickens, movement, scripted dialogue, a three-hen rescue quest, and reset.
+A Three.js farm prototype for a Meta hackathon NPC game. This first milestone is playable without credentials: downloaded farm models, an animated player, an animated farmer, wandering chickens, movement, scripted dialogue, a three-hen rescue quest, and reset.
 
 ## Run locally
 
@@ -14,7 +14,7 @@ Open http://localhost:5173. Python 3 serves the static project; no npm install o
 
 ## Play
 
-- WASD / arrow keys: move the cream visitor ring relative to the camera.
+- WASD / arrow keys: walk your adventurer relative to the camera.
 - Click Theo or a chicken: approach and interact; click open ground to walk there.
 - Drag: orbit. Scroll / pinch: zoom.
 - E or the bottom action button: interact nearby.
@@ -41,7 +41,7 @@ Connect microphone transcription → Muse dialogue with real game state → self
 
 ## Verification performed
 
-- Browser loaded all 22 runtime models without console errors or warnings.
+- Browser loaded all runtime models without console errors or warnings.
 - Approached Theo and exercised conversation choices.
 - Completed the three-hen rescue loop through the visible scene controls, including navigation around farm buildings.
 - Checked quest completion and farmer mood, restart, credits and a narrow viewport.

@@ -3,6 +3,6 @@ A user-pinned basic 3D farm game, built around downloaded free models. Scene-fir
 
 Warm daylight, sage foliage, cream paper controls, russet emphasis. A farm visitor's field journal supplies the UI language: quiet serif title, readable sans controls, a quest note and plain spoken dialogue. The scene and NPC remain the primary content. No generated model or illustrated substitute.
 
-Controls: WASD/arrows move a camera-relative visitor marker; drag to orbit; scroll to zoom; click a character/chicken to approach and interact. Keyboard E interacts with nearby targets. An accessible nearby interaction button and directional touch pad provide alternatives. Scripted dialogue explicitly labeled preview. Voice is not connected in milestone one.
+Controls: WASD/arrows move a camera-relative downloaded adventurer with idle/walk animations and a cream selection ring; drag to orbit; scroll to zoom; click a character/chicken to approach and interact. Keyboard E interacts with nearby targets. An accessible nearby interaction button and directional touch pad provide alternatives. Scripted dialogue explicitly labeled preview. Voice is not connected in milestone one.
 
 Mobile: compact title and quest, bottom dialogue, collapsible instructions; canvas remains touch-operable. Reduced motion removes idle flourishes. WebGL and asset failure show recoverable messages. Quest completion changes farmer mood and rescued chicken locations; restart resets state.

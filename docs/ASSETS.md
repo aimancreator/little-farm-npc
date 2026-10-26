@@ -2,11 +2,11 @@
 
 All character, animal, building, fence, tree, crop and prop meshes in the scene are downloaded assets. Scene code adds flat ground/path surfaces, lights and interaction rings, not custom character or scenery models. Meshes are only normalized in scale and placed; the farmer uses included animations.
 
-## Farmer
+## Farmer and player
 
 - Creator: **Quaternius**.
 - Pack: [Ultimate Modular Men](https://quaternius.com/packs/ultimatemodularcharacters.html), February 2022.
-- File: `Farmer.gltf`, with embedded geometry and 24 animation clips.
+- Files: `Farmer.gltf` (Theo) and `Adventurer.gltf` (visible player), each with embedded geometry and 24 animation clips. The player uses the included Idle and Walk clips.
 - License: **CC0 1.0**, confirmed by original pack page and included `dist/assets/licenses/quaternius-characters.txt`.
 - Download mirror: [agentkaerf/FreeModels](https://github.com/agentkaerf/FreeModels/tree/main/Ultimate%20Modular%20Men-%20Feb%202022). The author's public Drive file was quota-blocked during setup. Exact mirror URL is recorded in the download script.
 

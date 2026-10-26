@@ -73,11 +73,12 @@ farmerHalo.rotation.x = -Math.PI / 2; farmerHalo.position.copy(farmerPosition); 
 const loader = new GLTFLoader();
 const models = new Map(), mixers = [], chickens = [], clickable = [], colliders = [];
 let farmer, farmerMixer, farmerActions = {}, activeAction;
+let player, playerMixer, playerIdle, playerWalk, playerAction;
 let quest = initialQuest(), destination = null, pendingTarget = null, nearby = null, loaded = false;
 let waypoints=[];
 let toastTimer, elapsed = 0, dialogueOpen = false;
 const keys = new Set();
-const files = ['Farmer.gltf','chicken.glb','barn.glb','silo.glb','hay.glb','well.glb','trough.glb','tractor.glb','tree_oak.glb','tree_default.glb','tree_pineTallA.glb','tree_small.glb','rock_largeA.glb','rock_smallA.glb','grass.glb','flower_yellowA.glb','flower_redA.glb','fence_planks.glb','crops_cornStageD.glb','crops_wheatStageB.glb','crops_dirtDoubleRow.glb','crop_pumpkin.glb'];
+const files = ['Farmer.gltf','Adventurer.gltf','chicken.glb','barn.glb','silo.glb','hay.glb','well.glb','trough.glb','tractor.glb','tree_oak.glb','tree_default.glb','tree_pineTallA.glb','tree_small.glb','rock_largeA.glb','rock_smallA.glb','grass.glb','flower_yellowA.glb','flower_redA.glb','fence_planks.glb','crops_cornStageD.glb','crops_wheatStageB.glb','crops_dirtDoubleRow.glb','crop_pumpkin.glb'];
 let fileCount = 0;
 async function loadAssets() {
   const settled = await Promise.allSettled(files.map(async file => {
@@ -149,6 +150,14 @@ function buildFarm() {
     const f=i%6===0?'rock_smallA.glb':i%3===0?'flower_redA.glb':i%3===1?'flower_yellowA.glb':'grass.glb';
     place(f,x,z,f.startsWith('rock')?.3:.18+random()*.27,'y',random()*6);
   }
+  const avatar=place('Adventurer.gltf',visitor.x,visitor.z,2.15);
+  player=avatar.group;
+  player.rotation.y=Math.atan2(farmerPosition.x-visitor.x,farmerPosition.z-visitor.z);
+  playerMixer=new THREE.AnimationMixer(avatar.object);
+  playerIdle=playerMixer.clipAction(avatar.animations.find(clip=>clip.name==='Idle'));
+  playerWalk=playerMixer.clipAction(avatar.animations.find(clip=>clip.name==='Walk'));
+  playerWalk.timeScale=1.35;
+  playerAction=playerIdle;playerIdle.play();
   const f=place('Farmer.gltf',farmerPosition.x,farmerPosition.z,2.2);
   farmer=f.group;farmer.userData.target='farmer';clickable.push(farmer);
   farmerMixer=new THREE.AnimationMixer(f.object);mixers.push(farmerMixer);
@@ -260,7 +269,7 @@ $('credits-button').addEventListener('click',()=>{keys.clear();$('credits').show
 $('close-credits').addEventListener('click',()=>$('credits').close());
 $('reset-button').addEventListener('click',()=>{
   if(!loaded)return;
-  quest=initialQuest();destination=null;pendingTarget=null;keys.clear();visitor.set(0,0,6);destinationRing.visible=false;
+  quest=initialQuest();destination=null;pendingTarget=null;keys.clear();visitor.set(0,0,6);destinationRing.visible=false;player.rotation.y=Math.atan2(farmerPosition.x-visitor.x,farmerPosition.z-visitor.z);
   const starts=[[-14,5.7],[11,8.3],[8.7,-11.5]];
   chickens.filter(c=>c.missing).forEach((c,i)=>{c.rescued=false;c.home.set(starts[i][0],0,starts[i][1]);c.goal.copy(c.home);c.group.position.set(c.home.x,.02,c.home.z);c.range=1.1;c.timer=0;});
   $('quest-description').innerHTML='Someone by the barn could use a friend.<br>Go and say hello to Farmer Theo.';$('quest').querySelector('h2').textContent='A little help goes a long way';
@@ -273,6 +282,7 @@ const clock=new THREE.Clock(),forward=new THREE.Vector3(),right=new THREE.Vector
 function animate() {
   requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);elapsed+=dt;
   if(loaded) {
+    let playerMoving=false;
     if(!dialogueOpen&&!$('credits').open) {
       step.set(0,0,0);
       if(destination) {
@@ -295,9 +305,17 @@ function animate() {
         if(!isBlocked(nx,visitor.z))visitor.x=nx;
         if(!isBlocked(visitor.x,nz))visitor.z=nz;
         if(destination&&old.distanceToSquared(visitor)<.00001){destination=null;pendingTarget=null;destinationRing.visible=false;notify('The path is blocked. Walk around the building.');}
+        const dx=visitor.x-old.x,dz=visitor.z-old.z;
+        playerMoving=dx*dx+dz*dz>0.000001;
+        if(playerMoving){const angle=Math.atan2(dx,dz);player.rotation.y+=Math.atan2(Math.sin(angle-player.rotation.y),Math.cos(angle-player.rotation.y))*Math.min(1,dt*14);}
         updateNearby();
       }
     }
+    player.position.set(visitor.x,.02,visitor.z);
+    if(dialogueOpen){const angle=Math.atan2(farmerPosition.x-visitor.x,farmerPosition.z-visitor.z);player.rotation.y+=Math.atan2(Math.sin(angle-player.rotation.y),Math.cos(angle-player.rotation.y))*Math.min(1,dt*10);}
+    const nextPlayerAction=playerMoving?playerWalk:playerIdle;
+    if(nextPlayerAction!==playerAction){nextPlayerAction.reset().fadeIn(.18).play();playerAction.fadeOut(.18);playerAction=nextPlayerAction;}
+    if(playerMoving||!reducedMotion)playerMixer.update(dt);
     visitorRing.position.set(visitor.x,.045,visitor.z);
     for(const chicken of chickens) {
       chicken.timer-=dt;

@@ -1,5 +1,10 @@
 [
   {
+    "file": "dist/assets/models/Adventurer.gltf",
+    "bytes": 3671456,
+    "sha256": "21f7a61afb6bd6cef6961490c367594e3c2fc01ec1f041662131172ce763063e"
+  },
+  {
     "file": "dist/assets/models/Farmer.gltf",
     "bytes": 2998119,
     "sha256": "46d3e85fa8d848ee479ab8e4672c16724ee4ea51f3af5733705a153937f93555"
