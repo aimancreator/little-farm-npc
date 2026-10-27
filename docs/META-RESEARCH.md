@@ -54,3 +54,9 @@ Proposed backend endpoints (not implemented in milestone one):
 - `POST /api/tts`: reply → WAV bytes
 
 A static browser deployment cannot run PyTorch MMS. Run the inference service separately on a suitable CPU/GPU host and keep backend-to-backend access private. Exact infrastructure depends on the user's Meta account access and available hardware.
+
+## Implemented integration update
+
+The farm now includes `worker/api.js` with `/api/status`, `/api/transcribe`, `/api/dialogue`, and `/api/tts`. The local Node preview uses the same handlers. `MODEL_API_KEY` is intentionally absent until the user configures it. Default hosted models are `muse-voice-transcribe-1.0` and `muse-spark-1.3`. Browser microphone capture creates mono 24 kHz signed 16-bit PCM WAV, matching Meta's file transcription guide. Chat completion JSON mode returns dialogue and emotion; prices, quantity checks and quest changes remain game rules.
+
+`services/mms_tts.py` provides an optional separate Meta MMS inference endpoint. It is source-only and has not been deployed, had its dependencies installed, or downloaded model weights. Live API calls, microphone-to-Meta recognition, and synthesized playback remain unverified until credentials/inference hosting are configured. Typed preview commands and labeled scripted replies work immediately. No browser speech recognition or non-Meta TTS is substituted.

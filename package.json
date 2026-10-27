@@ -1,1 +1,1 @@
-{"name":"little-farm","version":"0.1.0","private":true,"type":"module","scripts":{"dev":"python3 -m http.server 5173 --directory dist","check":"node --check dist/game.js && node --test tests/quest.test.mjs"}}
+{"name":"little-farm","version":"0.2.0","private":true,"type":"module","scripts":{"dev":"node --env-file-if-exists=.env scripts/dev.mjs","build":"node scripts/build.mjs","check":"node --check web/game.js && node --check web/voice.js && node --check worker/api.js && node --test tests/*.test.mjs"}}

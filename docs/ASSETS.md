@@ -7,14 +7,14 @@ All character, animal, building, fence, tree, crop and prop meshes in the scene 
 - Creator: **Quaternius**.
 - Pack: [Ultimate Modular Men](https://quaternius.com/packs/ultimatemodularcharacters.html), February 2022.
 - Files: `Farmer.gltf` (Theo) and `Adventurer.gltf` (visible player), each with embedded geometry and 24 animation clips. The player uses the included Idle and Walk clips.
-- License: **CC0 1.0**, confirmed by original pack page and included `dist/assets/licenses/quaternius-characters.txt`.
+- License: **CC0 1.0**, confirmed by original pack page and included `web/assets/licenses/quaternius-characters.txt`.
 - Download mirror: [agentkaerf/FreeModels](https://github.com/agentkaerf/FreeModels/tree/main/Ultimate%20Modular%20Men-%20Feb%202022). The author's public Drive file was quota-blocked during setup. Exact mirror URL is recorded in the download script.
 
 ## Nature and crops
 
 - Creator: **Kenney**.
 - Pack: [Nature Kit](https://kenney.nl/assets/nature-kit).
-- License: **CC0 1.0**, pack license included at `dist/assets/licenses/kenney-nature.txt`.
+- License: **CC0 1.0**, pack license included at `web/assets/licenses/kenney-nature.txt`.
 - [Original ZIP](https://kenney.nl/media/pages/assets/nature-kit/37ac38a37b-1677698939/kenney_nature-kit.zip).
 - Selected embedded GLB models from `Models/GLTF format/`: oak and pine trees, grass and flowers, rocks, wooden fences, corn, wheat, dirt rows and pumpkins. The source pack is larger; only a subset is shipped.
 
@@ -34,7 +34,11 @@ The original Quaternius farm-building downloads were also quota-blocked. They ar
 
 ## Engine and font
 
-- [Three.js](https://threejs.org/), pinned **0.180.0**, MIT. Locally vendored from the npm distribution through unpkg; license at `dist/assets/vendor/LICENSE-three.txt`.
-- [Young Serif](https://fonts.google.com/specimen/Young+Serif), by Bastien Sozeau, SIL Open Font License 1.1; local font and `dist/assets/licenses/young-serif-OFL.txt` included.
+- [Three.js](https://threejs.org/), pinned **0.180.0**, MIT. Locally vendored from the npm distribution through unpkg; license at `web/assets/vendor/LICENSE-three.txt`.
+- [Young Serif](https://fonts.google.com/specimen/Young+Serif), by Bastien Sozeau, SIL Open Font License 1.1; local font and `web/assets/licenses/young-serif-OFL.txt` included.
 
 `ASSET-MANIFEST.json` records SHA-256 hashes of shipped models. Download URLs, not model weights or AI API credentials, are tracked. Asset permissions and AI model permissions are separate: these CC0 game meshes do not remove the noncommercial restrictions of Meta MMS/Seamless/AudioCraft weights.
+
+## Sheepdog and sheep update
+
+Moss uses `Husky.gltf` from Quaternius Ultimate Animated Animals (July 2021), CC0, with its included Idle and Walk clips. Downloaded from the same public FreeModels mirror; the license is saved at `web/assets/licenses/quaternius-animals.txt`. Sheep use [Innerscene’s original CC0 sheep](https://www.innerscene.com/tools/library/3d-parts/low-poly-farm-sheep-91c0e0b5). Herding motion is game code acting on these downloaded meshes.

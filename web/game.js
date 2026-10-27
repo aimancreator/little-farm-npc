@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
-import { initialQuest, startQuest, rescueChicken, farmerReply } from './quest.js';
+import { initialQuest, startQuest, rescueChicken, gatherSheep, commandDog, buyChickens, parseFarmerIntent, parseDogCommand, farmerReply } from './quest.js';
+import { connection, connectionReady, museReply, speakReply, bindMicrophone } from './voice.js';
 
 const $ = id => document.getElementById(id);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -74,11 +75,13 @@ const loader = new GLTFLoader();
 const models = new Map(), mixers = [], chickens = [], clickable = [], colliders = [];
 let farmer, farmerMixer, farmerActions = {}, activeAction;
 let player, playerMixer, playerIdle, playerWalk, playerAction;
+let dog,dogMixer,dogIdle,dogWalk,dogAction;const sheep=[];const penCenter=new THREE.Vector3(13,0,11);
+let speakingBusy=false,replyEmotion='neutral',dialogueHistory=[];
 let quest = initialQuest(), destination = null, pendingTarget = null, nearby = null, loaded = false;
 let waypoints=[];
 let toastTimer, elapsed = 0, dialogueOpen = false;
 const keys = new Set();
-const files = ['Farmer.gltf','Adventurer.gltf','chicken.glb','barn.glb','silo.glb','hay.glb','well.glb','trough.glb','tractor.glb','tree_oak.glb','tree_default.glb','tree_pineTallA.glb','tree_small.glb','rock_largeA.glb','rock_smallA.glb','grass.glb','flower_yellowA.glb','flower_redA.glb','fence_planks.glb','crops_cornStageD.glb','crops_wheatStageB.glb','crops_dirtDoubleRow.glb','crop_pumpkin.glb'];
+const files = ['Farmer.gltf','Adventurer.gltf','Husky.gltf','sheep.glb','chicken.glb','barn.glb','silo.glb','hay.glb','well.glb','trough.glb','tractor.glb','tree_oak.glb','tree_default.glb','tree_pineTallA.glb','tree_small.glb','rock_largeA.glb','rock_smallA.glb','grass.glb','flower_yellowA.glb','flower_redA.glb','fence_planks.glb','crops_cornStageD.glb','crops_wheatStageB.glb','crops_dirtDoubleRow.glb','crop_pumpkin.glb'];
 let fileCount = 0;
 async function loadAssets() {
   const settled = await Promise.allSettled(files.map(async file => {
@@ -143,7 +146,7 @@ function buildFarm() {
     else {x=-24+random()*50;z=-18-random()*10;}
     place(i%3===0?'tree_pineTallA.glb':i%2?'tree_oak.glb':'tree_default.glb',x,z,3+random()*4,'y',random()*6);
   }
-  for(const [x,z,s] of [[-15,8,3.4],[13,12,4.2],[13,-11,4.3],[-15,-13,4.5],[3,-12,3.2]]) place('tree_oak.glb',x,z,s,'y',random()*6);
+  for(const [x,z,s] of [[-15,8,3.4],[20,13,4.2],[13,-11,4.3],[-15,-13,4.5],[3,-12,3.2]]) place('tree_oak.glb',x,z,s,'y',random()*6);
   for(let i=0;i<57;i++) {
     const x=-17+random()*34,z=-13+random()*28;
     if (isBlocked(x,z)|| (Math.abs(x+3)<2.5) || (x>-14&&x<-6&&z>2)) continue;
@@ -177,6 +180,13 @@ function buildFarm() {
     group.userData.target=d.id;clickable.push(group);chickens.push(chicken);
     if(d.missing){const label=document.createElement('button');label.className='hen-label';label.textContent=d.name;label.setAttribute('aria-label','Approach '+d.name);label.hidden=true;label.addEventListener('click',()=>approach(d.id));$('game').append(label);chicken.label=label;}
   }
+  // Downloaded animals and an open-front sheep pen in the meadow.
+  for(let x=10.5;x<=16;x+=1.4)place('fence_planks.glb',x,14,1.4,'x');
+  for(let z=9;z<=14;z+=1.4){place('fence_planks.glb',10,z,1.4,'x',Math.PI/2);place('fence_planks.glb',16.5,z,1.4,'x',Math.PI/2);}
+  const h=place('Husky.gltf',-1,1,1.05);dog=h.group;dog.userData.target='dog';clickable.push(dog);dogMixer=new THREE.AnimationMixer(h.object);dogIdle=dogMixer.clipAction(h.animations.find(a=>a.name==='Idle'));dogWalk=dogMixer.clipAction(h.animations.find(a=>a.name==='Walk'));dogAction=dogIdle;dogIdle.play();
+  for(const [i,data] of [{id:'fern',x:5,z:12},{id:'woolly',x:14,z:3},{id:'hazel',x:15,z:6}].entries()){
+    const {group}=place('sheep.glb',data.x,data.z,1.05,'y',i);sheep.push({...data,group,home:new THREE.Vector3(data.x,0,data.z),goal:new THREE.Vector3(data.x,0,data.z),timer:i+.5,rescued:false});
+  }
   loaded=true;updateQuest();updateNearby();
 }
 function setFarmerAnimation(name) {
@@ -190,26 +200,49 @@ function notify(text) {
 }
 function updateQuest() {
   $('quest-progress').hidden=!quest.started;
-  $('quest-count').textContent=`${quest.rescued.length} of 3 hens home`;
-  [...document.querySelectorAll('.chicken-slots span')].forEach((s,i)=>s.classList.toggle('found',i<quest.rescued.length));
-  if(quest.completed){$('quest-description').textContent='Every hen is home. Stop by Theo for a well-earned thank you.';$('quest').querySelector('h2').textContent='A little kindness, a happy farm.';}
-  else if(quest.started) $('quest-description').textContent='Find Clover, Pip, and Pearl. Walk up to each wandering hen to bring her home.';
-  const mood=quest.completed?'Happy':quest.rescued.length?'Hopeful':'Worried';
-  $('farmer-mood').textContent=mood;$('farmer-mood-dot').style.background=quest.completed?'#5c793c':'#b67940';
+  const isSheep=quest.job==='sheep',count=isSheep?quest.sheepHome.length:quest.rescued.length;
+  $('quest-count').textContent=`${count} of 3 ${isSheep?'sheep in the pen':'hens home'}`;
+  [...document.querySelectorAll('.chicken-slots span')].forEach((el,i)=>el.classList.toggle('found',i<count));
+  $('quest').querySelector('h2').textContent=quest.completed?'A good day’s work.':isSheep?'A sheepdog at your command.':quest.job==='chickens'?'Catch the wandering chickens.':'A little help goes a long way';
+  $('quest-description').textContent=quest.completed?'Job complete. Visit Theo to talk, shop, or choose the other job.':isSheep?'Choose Moss below. Tell him “gather sheep,” “stay,” or “follow me.”':quest.job==='chickens'?'Catch Clover, Pip, and Pearl yourself. Moss only herds sheep.':'Visit Theo to buy chickens or choose a farm job.';
+  $('wallet').textContent=`${quest.coins} coins · ${quest.ownedChickens} chickens owned`;
+  $('farmer-mood').textContent=replyEmotion[0].toUpperCase()+replyEmotion.slice(1);$('farmer-mood-dot').style.background=replyEmotion==='angry'?'#b4492d':replyEmotion==='happy'?'#5c793c':'#b67940';
+  $('farmer-label').classList.toggle('angry',replyEmotion==='angry');
 }
-function openDialogue(topic='hello') {
-  if(!quest.started) {quest=startQuest(quest);updateQuest();}
-  dialogueOpen=true;keys.clear();destination=null;pendingTarget=null;destinationRing.visible=false;
-  document.body.classList.add('dialogue-open');$('dialogue').hidden=false;
-  const reply=farmerReply(quest,topic);$('dialogue-text').textContent=reply.text;
-  $('dialogue-emotion').textContent=reply.emotion==='happy'?'His hens are home':reply.emotion==='hopeful'?'A little more hopeful':'Worried about his hens';
-  setFarmerAnimation(reply.emotion==='happy'?'Wave':'Idle');
-  $('dialogue-choices').hidden=quest.completed;
-  $('close-dialogue').focus();
+function showFarmerReply(reply,source='Scripted preview') {
+  replyEmotion=reply.emotion;dialogueOpen=true;keys.clear();destination=null;pendingTarget=null;destinationRing.visible=false;
+  document.body.classList.add('dialogue-open');$('dialogue').hidden=false;$('dialogue-text').textContent=reply.text||reply.reply;
+  $('dialogue-emotion').textContent={neutral:'Farmer & chicken seller',hopeful:'Glad for a helping hand',worried:'A little concerned',happy:'In good spirits',angry:'Not amused by that offer'}[replyEmotion]||'Farmer Theo';
+  $('reply-source').textContent=source;$('speak-reply').hidden=!connection.tts;
+  setFarmerAnimation(replyEmotion==='happy'?'Wave':replyEmotion==='angry'?'Idle_Sword':'Idle');updateQuest();
+}
+function openDialogue() { $('speech-target').value='farmer';$('speech-input').placeholder='Do you need any help?';showFarmerReply(farmerReply(quest),'Scripted greeting · Type or speak to continue'); }
+async function sendWords(text) {
+ if(!loaded||speakingBusy)return;const target=$('speech-target').value;const status=$('speech-status');
+ if(!text.trim())return;
+ if(target==='dog'){
+  if(!quest.dogUnlocked){status.textContent='Ask Theo for the sheep job before giving Moss instructions.';return;}
+  const command=parseDogCommand(text);
+  if(!command){status.textContent='Moss knows “gather sheep,” “follow me,” and “stay.” Chickens must be caught by you.';return;}
+  if(command==='gather'&&quest.job!=='sheep'){status.textContent='Choose the sheep job with Theo before asking Moss to gather.';return;}
+  quest=commandDog(quest,command);if(command==='gather'){controls.target.set(6,0,7);camera.position.set(30,24,39);controls.update();}updateQuest();$('speech-input').value='';status.textContent=`You: “${text}” · Moss: ${command==='gather'?'gathering the sheep':command==='follow'?'following you':'staying here'}.`;notify(status.textContent);return;
+ }
+ if(visitor.distanceTo(farmerPosition)>3&&!dialogueOpen){status.textContent='Walk up to Theo before speaking to him. Click the farmer to approach.';return;}
+ const intent=parseFarmerIntent(text);let detail={};
+ if(intent.type==='chickens'||intent.type==='sheep')quest=startQuest(quest,intent.type);
+ if(intent.type==='buy'){const result=buyChickens(quest,intent.quantity);quest=result.state;detail={quantity:intent.quantity,error:result.error};}
+ const preview=farmerReply(quest,intent.type,detail);updateQuest();
+ $('speech-input').value='';speakingBusy=true;$('send-speech').disabled=true;$('mic-button').disabled=true;status.textContent=connection.meta?'Theo is thinking with Muse…':'Typed preview · Meta is not connected.';
+ try{
+  if(connection.meta){const response=await museReply({text,event:intent.type,state:quest,result:detail,history:dialogueHistory});showFarmerReply(response,'Muse Spark · Live AI reply');dialogueHistory.push({role:'user',content:text},{role:'assistant',content:response.reply});dialogueHistory=dialogueHistory.slice(-8);status.textContent=`You: “${text}”`;
+   if(connection.tts){status.textContent+=' · Generating Meta MMS speech…';try{await speakReply(response.reply);status.textContent=`You: “${text}” · Theo is speaking.`;}catch(e){status.textContent=e.message;}}
+  }else showFarmerReply(preview,'Scripted preview · Configure MODEL_API_KEY for Muse replies');
+ }catch(e){showFarmerReply(preview,'Scripted fallback · Muse request failed');status.textContent=e.message+(intent.type==='buy'&&!detail.error?' Your purchase is recorded; do not repeat it to retry the reply.':'');}
+ finally{speakingBusy=false;$('send-speech').disabled=false;$('mic-button').disabled=!connection.meta;}
 }
 function closeDialogue() { dialogueOpen=false;$('dialogue').hidden=true;document.body.classList.remove('dialogue-open');setFarmerAnimation('Idle');$('scene').focus({preventScroll:true});updateNearby(); }
 function rescue(chicken) {
-  if(!quest.started){notify('Say hello to Farmer Theo first. These might be his hens.');return;}
+  if(quest.job!=='chickens'){notify('Choose the chicken-catching job with Theo first. Moss handles the sheep.');return;}
   if(!chicken.missing||chicken.rescued){notify('This hen is already safe at home.');return;}
   quest=rescueChicken(quest,chicken.id);chicken.rescued=true;
   const i=quest.rescued.indexOf(chicken.id);chicken.home.set(4.5+i*1.5,0,-1.8);chicken.goal.copy(chicken.home);chicken.group.position.set(chicken.home.x,.02,chicken.home.z);chicken.range=.6;
@@ -217,22 +250,23 @@ function rescue(chicken) {
 }
 function approach(id) {
   if(!loaded||dialogueOpen)return;
-  const position=id==='farmer'?farmerPosition:chickens.find(c=>c.id===id).group.position;
+  const position=id==='farmer'?farmerPosition:id==='dog'?dog.position:chickens.find(c=>c.id===id).group.position;
   const range=id==='farmer'?3:2;
   if(Math.hypot(visitor.x-position.x,visitor.z-position.z)<range){interact(id);return;}
   const direction=new THREE.Vector3().subVectors(visitor,position).setY(0).normalize();walkTo(position.clone().addScaledVector(direction,1.1));pendingTarget=id;
 }
-function interact(target=nearby) {if(!loaded||!target||dialogueOpen||$('credits').open)return;if(target==='farmer')openDialogue();else {const c=chickens.find(c=>c.id===target);if(c)rescue(c);}}
+function interact(target=nearby) {if(!loaded||!target||dialogueOpen||$('credits').open)return;if(target==='farmer')openDialogue();else if(target==='dog'){$('speech-target').value='dog';notify(quest.dogUnlocked?'Tell Moss: gather sheep, follow me, or stay.':'Ask Theo for the sheep job to borrow Moss.');}else {const c=chickens.find(c=>c.id===target);if(c)rescue(c);}}
 function updateNearby() {
   if(!loaded)return;
   let distance=visitor.distanceTo(farmerPosition),target=distance<3?'farmer':null;
   for(const c of chickens) {
-    if(!c.missing||c.rescued)continue;
+    if(!c.missing||c.rescued||quest.job!=='chickens')continue;
     const d=Math.hypot(visitor.x-c.group.position.x,visitor.z-c.group.position.z);
     if(d<2&&(!target||d<distance)){target=c.id;distance=d;}
   }
+  if(quest.dogUnlocked){const d=visitor.distanceTo(dog.position);if(d<2.5&&(!target||d<distance))target='dog';}
   nearby=target;$('interact-button').disabled=!nearby;
-  $('interact-label').textContent=target==='farmer'?(quest.completed?'Thank Farmer Theo':'Talk to Farmer Theo'):target?`Bring ${chickens.find(c=>c.id===target).name} home`:quest.completed?'Return to Farmer Theo':quest.started?'Explore to find the missing hens':'Walk toward Farmer Theo';
+  $('interact-label').textContent=target==='farmer'?(quest.completed?'Thank Farmer Theo':'Talk to Farmer Theo'):target==='dog'?'Give Moss an instruction':target?`Catch ${chickens.find(c=>c.id===target).name}`:quest.completed?'Return to Farmer Theo':quest.job==='sheep'?'Tell Moss to gather sheep':quest.started?'Explore to find the missing hens':'Walk toward Farmer Theo';
 }
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
 let pointerStart=null;
@@ -261,14 +295,21 @@ for(const button of document.querySelectorAll('[data-dir]')) {
   button.addEventListener('pointerdown',e=>{e.preventDefault();button.setPointerCapture(e.pointerId);keys.add(map[button.dataset.dir]);destination=null;pendingTarget=null;destinationRing.visible=false;});
   for(const event of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(event,()=>keys.delete(map[button.dataset.dir]));
 }
+$('farmer-label').addEventListener('click',()=>approach('farmer'));
 $('interact-button').addEventListener('click',()=>interact());
 $('close-dialogue').addEventListener('click',closeDialogue);
-for(const b of document.querySelectorAll('[data-topic]'))b.addEventListener('click',()=>openDialogue(b.dataset.topic));
+for(const b of document.querySelectorAll('[data-say]'))b.addEventListener('click',()=>{$('speech-target').value='farmer';sendWords(b.dataset.say);});
+$('speech-form').addEventListener('submit',e=>{e.preventDefault();sendWords($('speech-input').value);});
+$('speech-target').addEventListener('change',()=>{if($('speech-target').value==='dog')closeDialogue();$('speech-input').placeholder=$('speech-target').value==='dog'?'Gather sheep / follow me / stay':'Do you need any help?';});
+$('dog-label').addEventListener('click',()=>{$('speech-target').value='dog';$('speech-input').placeholder='Gather sheep / follow me / stay';closeDialogue();notify(quest.dogUnlocked?'Tell Moss: gather sheep, follow me, or stay.':'Ask Theo for the sheep job first.');});
+$('speak-reply').addEventListener('click',()=>speakReply($('dialogue-text').textContent).catch(e=>$('speech-status').textContent=e.message));
+bindMicrophone($('mic-button'),$('speech-status'),sendWords);
 $('help-button').addEventListener('click',()=>{$('help-panel').hidden=!$('help-panel').hidden;$('help-button').setAttribute('aria-expanded',String(!$('help-panel').hidden));});
 $('credits-button').addEventListener('click',()=>{keys.clear();$('credits').showModal();});
 $('close-credits').addEventListener('click',()=>$('credits').close());
 $('reset-button').addEventListener('click',()=>{
-  if(!loaded)return;
+  if(!loaded||speakingBusy)return;
+  replyEmotion='neutral';dialogueHistory=[];dog.position.set(-1,.02,1);for(const sh of sheep){sh.rescued=false;sh.group.position.set(sh.x,.02,sh.z);sh.home.set(sh.x,0,sh.z);sh.goal.copy(sh.home);sh.timer=0;}
   quest=initialQuest();destination=null;pendingTarget=null;keys.clear();visitor.set(0,0,6);destinationRing.visible=false;player.rotation.y=Math.atan2(farmerPosition.x-visitor.x,farmerPosition.z-visitor.z);
   const starts=[[-14,5.7],[11,8.3],[8.7,-11.5]];
   chickens.filter(c=>c.missing).forEach((c,i)=>{c.rescued=false;c.home.set(starts[i][0],0,starts[i][1]);c.goal.copy(c.home);c.group.position.set(c.home.x,.02,c.home.z);c.range=1.1;c.timer=0;});
@@ -278,6 +319,24 @@ $('reset-button').addEventListener('click',()=>{
 $('retry-button').addEventListener('click',()=>location.reload());
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.fov=fieldOfView();camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();$('loading').classList.remove('done');$('load-message').textContent='3D graphics were interrupted. Reload to reopen the farm.';$('retry-button').hidden=false;});
+function moveAnimal(group,target,speed,dt){
+ const dx=target.x-group.position.x,dz=target.z-group.position.z,d=Math.hypot(dx,dz);if(d<.12)return false;
+ const amount=Math.min(speed*dt,d),nx=group.position.x+dx/d*amount,nz=group.position.z+dz/d*amount;
+ if(!isBlocked(nx,nz)){group.position.x=nx;group.position.z=nz;}else if(!isBlocked(nx,group.position.z))group.position.x=nx;else if(!isBlocked(group.position.x,nz))group.position.z=nz;
+ const a=Math.atan2(dx,dz);group.rotation.y+=Math.atan2(Math.sin(a-group.rotation.y),Math.cos(a-group.rotation.y))*Math.min(1,dt*9);return true;
+}
+function updateDog(dt){
+ let moving=false;const active=quest.job==='sheep'&&quest.dogUnlocked;
+ if(active&&quest.dogMode==='gather'){
+  const target=sheep.find(sh=>!sh.rescued);
+  if(target){const away=target.group.position.clone().sub(penCenter).setY(0).normalize();const behind=target.group.position.clone().addScaledVector(away,1.3);moving=moveAnimal(dog,behind,5.6,dt);
+   if(dog.position.distanceTo(target.group.position)<3){const slot=penCenter.clone().add(new THREE.Vector3((sheep.indexOf(target)-1)*1.1,0,0));moveAnimal(target.group,slot,1.7,dt);if(target.group.position.distanceTo(new THREE.Vector3(slot.x,.02,slot.z))<.3){target.rescued=true;target.home.copy(slot);target.goal.copy(slot);quest=gatherSheep(quest,target.id);updateQuest();notify(quest.completed?'All sheep are in the pen. Good work, Moss!':`${target.id[0].toUpperCase()+target.id.slice(1)} is in the pen.`);}}
+  }else {quest=commandDog(quest,'stay');updateQuest();}
+ }else if(quest.dogUnlocked&&quest.dogMode==='follow'){if(dog.position.distanceTo(visitor)>2)moving=moveAnimal(dog,visitor,4.8,dt);}
+ const action=moving?dogWalk:dogIdle;if(action!==dogAction){action.reset().fadeIn(.2).play();dogAction.fadeOut(.2);dogAction=action;}if(moving||!reducedMotion)dogMixer.update(dt);
+ for(const sh of sheep){if(active&&quest.dogMode==='gather'&&!sh.rescued)continue;sh.timer-=dt;if(sh.timer<0){sh.goal.set(sh.home.x+(random()-.5)*(sh.rescued?.8:1.5),0,sh.home.z+(random()-.5)*(sh.rescued?.8:1.5));sh.timer=2+random()*3;}moveAnimal(sh.group,sh.goal,.3,dt);}
+ const p=dog.position.clone().add(new THREE.Vector3(0,1.5,0)).project(camera);$('dog-label').hidden=dialogueOpen||p.z>1||Math.abs(p.x)>.95||Math.abs(p.y)>.95;$('dog-label').textContent=`Moss · ${quest.dogUnlocked?quest.dogMode:'Theo’s dog'}`;$('dog-label').style.transform=`translate(${(p.x*.5+.5)*innerWidth}px,${(-p.y*.5+.5)*innerHeight}px) translate(-50%,-100%)`;
+}
 const clock=new THREE.Clock(),forward=new THREE.Vector3(),right=new THREE.Vector3(),step=new THREE.Vector3(),projected=new THREE.Vector3();
 function animate() {
   requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);elapsed+=dt;
@@ -286,7 +345,7 @@ function animate() {
     if(!dialogueOpen&&!$('credits').open) {
       step.set(0,0,0);
       if(destination) {
-        if(!waypoints.length&&pendingTarget&&pendingTarget!=='farmer'){const c=chickens.find(c=>c.id===pendingTarget);if(c&&!c.rescued){const dir=new THREE.Vector3().subVectors(visitor,c.group.position).setY(0).normalize();destination=c.group.position.clone().addScaledVector(dir,1.1);destination.y=0;}}
+        if(!waypoints.length&&pendingTarget&&pendingTarget!=='farmer'&&pendingTarget!=='dog'){const c=chickens.find(c=>c.id===pendingTarget);if(c&&!c.rescued){const dir=new THREE.Vector3().subVectors(visitor,c.group.position).setY(0).normalize();destination=c.group.position.clone().addScaledVector(dir,1.1);destination.y=0;}}
         step.subVectors(waypoints.length?waypoints[0]:destination,visitor).setY(0);
         if(waypoints.length&&step.length()<.15){waypoints.shift();step.subVectors(waypoints.length?waypoints[0]:destination,visitor).setY(0);}
         if(step.length()<.12){destination=null;destinationRing.visible=false;if(pendingTarget){const id=pendingTarget;pendingTarget=null;updateNearby();if(nearby===id)interact(id);}}
@@ -321,11 +380,12 @@ function animate() {
       chicken.timer-=dt;
       if(chicken.timer<=0){chicken.goal.set(chicken.home.x+(random()-.5)*chicken.range*2,0,chicken.home.z+(random()-.5)*chicken.range*2);chicken.timer=1.7+random()*3;}
       const group=chicken.group,dx=chicken.goal.x-group.position.x,dz=chicken.goal.z-group.position.z,dist=Math.hypot(dx,dz);
-      if(chicken.label){const p=group.position.clone().add(new THREE.Vector3(0,1,0)).project(camera);chicken.label.hidden=!quest.started||chicken.rescued||dialogueOpen||p.z>1||Math.abs(p.x)>.94||Math.abs(p.y)>.9;chicken.label.style.transform=`translate(${(p.x*.5+.5)*innerWidth}px,${(-p.y*.5+.5)*innerHeight}px) translate(-50%,-100%)`;}
+      if(chicken.label){const p=group.position.clone().add(new THREE.Vector3(0,1,0)).project(camera);chicken.label.hidden=quest.job!=='chickens'||chicken.rescued||dialogueOpen||p.z>1||Math.abs(p.x)>.94||Math.abs(p.y)>.9;chicken.label.style.transform=`translate(${(p.x*.5+.5)*innerWidth}px,${(-p.y*.5+.5)*innerHeight}px) translate(-50%,-100%)`;}
       const speed=.32;
       if(dist>.08){group.position.x+=dx/dist*dt*speed;group.position.z+=dz/dist*dt*speed;group.rotation.y=THREE.MathUtils.lerp(group.rotation.y,Math.atan2(dx,dz),dt*5);group.position.y=reducedMotion?.02:.02+Math.abs(Math.sin(elapsed*10+chicken.phase))*.025;group.rotation.z=reducedMotion?0:Math.sin(elapsed*10+chicken.phase)*.025;}
       else {group.position.y=.02;group.rotation.z=0;if(!reducedMotion)group.rotation.x=Math.sin(elapsed*2+chicken.phase)>.82?.14:0;}
     }
+    updateDog(dt);
     for(const mixer of mixers)if(!reducedMotion||dialogueOpen)mixer.update(dt);
     farmerHalo.material.opacity=reducedMotion?.6:.55+Math.sin(elapsed*2)*.15;
     if(dialogueOpen)farmer.rotation.y=Math.atan2(visitor.x-farmerPosition.x,visitor.z-farmerPosition.z);

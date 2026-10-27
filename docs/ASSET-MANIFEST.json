@@ -1,141 +1,151 @@
 [
   {
-    "file": "dist/assets/models/Adventurer.gltf",
+    "file": "web/assets/models/Adventurer.gltf",
     "bytes": 3671456,
     "sha256": "21f7a61afb6bd6cef6961490c367594e3c2fc01ec1f041662131172ce763063e"
   },
   {
-    "file": "dist/assets/models/Farmer.gltf",
+    "file": "web/assets/models/Farmer.gltf",
     "bytes": 2998119,
     "sha256": "46d3e85fa8d848ee479ab8e4672c16724ee4ea51f3af5733705a153937f93555"
   },
   {
-    "file": "dist/assets/models/barn.glb",
+    "file": "web/assets/models/Husky.gltf",
+    "bytes": 3059335,
+    "sha256": "0cfd85ddfcc5c07caf1bdeb296b21017b0da4c8558a92086daf4a172e0bf8d97"
+  },
+  {
+    "file": "web/assets/models/barn.glb",
     "bytes": 25640,
     "sha256": "04b50e8377fc815230911d21d859e65116511f92273439a4556fee7bac78bc06"
   },
   {
-    "file": "dist/assets/models/chicken.glb",
+    "file": "web/assets/models/chicken.glb",
     "bytes": 119320,
     "sha256": "87ee11a96537ffc37ac66ee3587b9913573ce8f9d113fa13f7752e217312d58d"
   },
   {
-    "file": "dist/assets/models/crop_pumpkin.glb",
+    "file": "web/assets/models/crop_pumpkin.glb",
     "bytes": 10840,
     "sha256": "5b4878c5996033629419c26ac32153ce8ac06bbbdac98e4fa8a5cbab98f78077"
   },
   {
-    "file": "dist/assets/models/crops_cornStageD.glb",
+    "file": "web/assets/models/crops_cornStageD.glb",
     "bytes": 29316,
     "sha256": "d90d9cbba85e99526b254adee638495f914480831ab41d00807378c004c112c3"
   },
   {
-    "file": "dist/assets/models/crops_dirtDoubleRow.glb",
+    "file": "web/assets/models/crops_dirtDoubleRow.glb",
     "bytes": 7560,
     "sha256": "b5c330d81a4efe0944caf5f1d1dd0c0d50227c93f2a4a57ec2425d2c9b7a2d84"
   },
   {
-    "file": "dist/assets/models/crops_wheatStageB.glb",
+    "file": "web/assets/models/crops_wheatStageB.glb",
     "bytes": 30040,
     "sha256": "589db4d6fe0bd7616c1f1c2f10a335704b2dad5d24638dc08a5b2e5334c68852"
   },
   {
-    "file": "dist/assets/models/fence_gate.glb",
+    "file": "web/assets/models/fence_gate.glb",
     "bytes": 27652,
     "sha256": "34d10d5620179b8a211a01eea837caa828c0782422f0b408e1a5838788888436"
   },
   {
-    "file": "dist/assets/models/fence_planks.glb",
+    "file": "web/assets/models/fence_planks.glb",
     "bytes": 7720,
     "sha256": "2db68f60d24443dbeab05dedd92fcc665d0e21bd261c6a668ea9022a732a06a9"
   },
   {
-    "file": "dist/assets/models/flower_redA.glb",
+    "file": "web/assets/models/flower_redA.glb",
     "bytes": 7104,
     "sha256": "171930b7789ddbf735af3745576b5393750beb9133b9ff4a444bb6bb2986c020"
   },
   {
-    "file": "dist/assets/models/flower_yellowA.glb",
+    "file": "web/assets/models/flower_yellowA.glb",
     "bytes": 7120,
     "sha256": "8a3b08cd2ca411c21f9c581d5bda651d78b13c50cba45ad8fa0389398ead6d1d"
   },
   {
-    "file": "dist/assets/models/grass.glb",
+    "file": "web/assets/models/grass.glb",
     "bytes": 11496,
     "sha256": "260e41d3e5f2472492ed7b475c5b92a30b13ce2bad408535b5ff50574d4575e7"
   },
   {
-    "file": "dist/assets/models/grass_large.glb",
+    "file": "web/assets/models/grass_large.glb",
     "bytes": 18504,
     "sha256": "af49a595624abca7249824eeefb944d4baf974abeeb5b16110d175da3563d6cd"
   },
   {
-    "file": "dist/assets/models/hay.glb",
+    "file": "web/assets/models/hay.glb",
     "bytes": 5928,
     "sha256": "47626dd44430964bcd3d02e8a6aa090e75f1dab0d9e96d3e5400d3ced155c86a"
   },
   {
-    "file": "dist/assets/models/mushroom_red.glb",
+    "file": "web/assets/models/mushroom_red.glb",
     "bytes": 6364,
     "sha256": "843e2de43dce78920a5675a67bac4b72f500e6220315e713fe08381642cfc571"
   },
   {
-    "file": "dist/assets/models/rock_largeA.glb",
+    "file": "web/assets/models/rock_largeA.glb",
     "bytes": 7552,
     "sha256": "6dd15390fd96501dcd1454765a17ba61dbbd8d47705dfe5149c8dd92b353ce25"
   },
   {
-    "file": "dist/assets/models/rock_largeB.glb",
+    "file": "web/assets/models/rock_largeB.glb",
     "bytes": 8560,
     "sha256": "caa8b025833d4dabf6d98fe2e96cf2fbd886693ac990df0db75f9d827194374b"
   },
   {
-    "file": "dist/assets/models/rock_smallA.glb",
+    "file": "web/assets/models/rock_smallA.glb",
     "bytes": 3044,
     "sha256": "df9fff9d711e61370e8df0caa2514c89b8f8a8dc6c6fafaf4eb2ec79c5ae07c1"
   },
   {
-    "file": "dist/assets/models/silo.glb",
+    "file": "web/assets/models/sheep.glb",
+    "bytes": 137804,
+    "sha256": "0e3414dac4be7f0e76069988e72dd07ffdf71993a17290170d1c5e24fee195fc"
+  },
+  {
+    "file": "web/assets/models/silo.glb",
     "bytes": 68452,
     "sha256": "a46c15c4abd7cc260f6d1a12c949710300b4e969633c6b7f1d0145d80f6c350c"
   },
   {
-    "file": "dist/assets/models/tractor.glb",
+    "file": "web/assets/models/tractor.glb",
     "bytes": 68052,
     "sha256": "fa9dfb71d247530076cce9eb4fe33e4dba2cd6de3bc8372b881c087785b2740d"
   },
   {
-    "file": "dist/assets/models/tree_default.glb",
+    "file": "web/assets/models/tree_default.glb",
     "bytes": 9428,
     "sha256": "562d29638c902de3c7bee465d3a53bb77117efbc392ae04ed894faf6b5dc691d"
   },
   {
-    "file": "dist/assets/models/tree_oak.glb",
+    "file": "web/assets/models/tree_oak.glb",
     "bytes": 14644,
     "sha256": "d7fd8773674928c50c11b66d12c636d49bdcc15a8b1c7fbb98e6f63a3439a3f3"
   },
   {
-    "file": "dist/assets/models/tree_pineRoundA.glb",
+    "file": "web/assets/models/tree_pineRoundA.glb",
     "bytes": 14488,
     "sha256": "7dc9711f31585eafdcb965d0649c30af5e19f2def1955f7a915081d30759ef8e"
   },
   {
-    "file": "dist/assets/models/tree_pineTallA.glb",
+    "file": "web/assets/models/tree_pineTallA.glb",
     "bytes": 7200,
     "sha256": "e0a56eb196d8a64ba86c7304d607136e17e6f9ad748dffcf86bd53b18b91b196"
   },
   {
-    "file": "dist/assets/models/tree_small.glb",
+    "file": "web/assets/models/tree_small.glb",
     "bytes": 6500,
     "sha256": "d26c0eeed65cc681667f50042ef23ec72ce47ae3b39837bfeec170b05ba6ab6a"
   },
   {
-    "file": "dist/assets/models/trough.glb",
+    "file": "web/assets/models/trough.glb",
     "bytes": 5664,
     "sha256": "180e536a46dbefb1f7756fe9985dcfeba053c34b89800ce60033089868008685"
   },
   {
-    "file": "dist/assets/models/well.glb",
+    "file": "web/assets/models/well.glb",
     "bytes": 29084,
     "sha256": "e7063c4ccc19f3f435b503479db67e47e6970e6b0469598868a8c234aa743dd8"
   }

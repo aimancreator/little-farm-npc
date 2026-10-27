@@ -1,0 +1,9 @@
+import {readFile,writeFile,mkdir,readdir} from 'node:fs/promises';
+import path from 'node:path';
+// Worker ESM starter build, extended to bundle this game's essential assets.
+// Keep source assets in web/; dist/ is generated deployment output.
+const assets={};const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.gltf':'model/gltf+json','.glb':'model/gltf-binary','.ttf':'font/ttf','.txt':'text/plain; charset=utf-8'};
+async function collect(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const p=path.join(dir,entry.name);if(entry.isDirectory())await collect(p);else{const data=await readFile(p);assets['/'+path.relative('web',p).split(path.sep).join('/')]=[types[path.extname(p)]||'application/octet-stream',data.toString('base64')];}}}
+await collect('web');let api=await readFile('worker/api.js','utf8');api=api.replace('export async function handleAPI','async function handleAPI');
+const worker=api+'\nconst assets='+JSON.stringify(assets)+';\nexport default {async fetch(request,env){const path=new URL(request.url).pathname;if(path.startsWith("/api/"))return handleAPI(request,env);if(!["GET","HEAD"].includes(request.method))return new Response("Method not allowed",{status:405});const entry=assets[path==="/"?"/index.html":path];if(!entry)return new Response("Not found",{status:404});const bytes=Uint8Array.from(atob(entry[1]),c=>c.charCodeAt(0));return new Response(request.method==="HEAD"?null:bytes,{headers:{"Content-Type":entry[0],"Cache-Control":"no-cache","X-Content-Type-Options":"nosniff"}});}};\n';
+await mkdir('dist/server',{recursive:true});await mkdir('dist/.openai',{recursive:true});await writeFile('dist/server/index.js',worker);await writeFile('dist/.openai/hosting.json',await readFile('.openai/hosting.json'));console.log('Built Worker with '+Object.keys(assets).length+' local assets');
