@@ -1,0 +1,11 @@
+{
+  "app": {
+    "app_id": "ap-Bk3NanYjmOX8XPraDwDzsi",
+    "description": "little-farm-tts-restore-test",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-10-27 19:27:39+08:00",
+    "stopped_at": "2026-10-27 19:31:27+08:00"
+  },
+  "containers": []
+}

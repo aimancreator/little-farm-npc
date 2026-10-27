@@ -7,3 +7,5 @@ node_modules/
 dist/
 __pycache__/
 *.pyc
+.venv-modal/
+models/

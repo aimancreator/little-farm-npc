@@ -1,0 +1,564 @@
+{
+  "H100": {
+    "initial_call_ms": 19027.059667001595,
+    "initial": {
+      "synthesis_ms": 322.9953519999995,
+      "server_total_ms": 323.1781989999991,
+      "audio_seconds": 2.272,
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    "rows": [
+      {
+        "text_index": 0,
+        "repeat": 0,
+        "client_roundtrip_ms": 576.767958002165,
+        "synthesis_ms": 82.35872000000022,
+        "server_total_ms": 82.48909799999993,
+        "audio_seconds": 2.208,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 0,
+        "repeat": 1,
+        "client_roundtrip_ms": 563.449083998421,
+        "synthesis_ms": 94.69645499999935,
+        "server_total_ms": 94.82369599999885,
+        "audio_seconds": 2.128,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 0,
+        "repeat": 2,
+        "client_roundtrip_ms": 568.2432920002611,
+        "synthesis_ms": 92.51192700000033,
+        "server_total_ms": 92.63845699999962,
+        "audio_seconds": 2.176,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 0,
+        "repeat": 3,
+        "client_roundtrip_ms": 581.9868340004177,
+        "synthesis_ms": 81.48923699999955,
+        "server_total_ms": 81.60430299999888,
+        "audio_seconds": 2.192,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 0,
+        "repeat": 4,
+        "client_roundtrip_ms": 563.6671249994833,
+        "synthesis_ms": 83.68533200000172,
+        "server_total_ms": 83.82720200000193,
+        "audio_seconds": 2.16,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 0,
+        "repeat": 5,
+        "client_roundtrip_ms": 587.5905829998374,
+        "synthesis_ms": 81.5674400000006,
+        "server_total_ms": 81.69652800000193,
+        "audio_seconds": 2.224,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 0,
+        "repeat": 6,
+        "client_roundtrip_ms": 633.7370829969586,
+        "synthesis_ms": 84.00356499999972,
+        "server_total_ms": 84.1349479999991,
+        "audio_seconds": 2.096,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 0,
+        "repeat": 7,
+        "client_roundtrip_ms": 571.0833750017628,
+        "synthesis_ms": 89.91108100000034,
+        "server_total_ms": 90.03417099999922,
+        "audio_seconds": 1.952,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 0,
+        "repeat": 8,
+        "client_roundtrip_ms": 572.7625420004188,
+        "synthesis_ms": 22.916414999997414,
+        "server_total_ms": 23.047582000000233,
+        "audio_seconds": 2.176,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 0,
+        "repeat": 9,
+        "client_roundtrip_ms": 561.4025830000173,
+        "synthesis_ms": 90.53952300000034,
+        "server_total_ms": 90.6394860000006,
+        "audio_seconds": 2.08,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 1,
+        "repeat": 0,
+        "client_roundtrip_ms": 730.1231660021585,
+        "synthesis_ms": 106.30214500000079,
+        "server_total_ms": 107.02862500000165,
+        "audio_seconds": 4.944,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 1,
+        "repeat": 1,
+        "client_roundtrip_ms": 724.4655419999617,
+        "synthesis_ms": 90.8727589999998,
+        "server_total_ms": 91.55139399999968,
+        "audio_seconds": 5.088,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 1,
+        "repeat": 2,
+        "client_roundtrip_ms": 494.5059580022644,
+        "synthesis_ms": 85.06668000000062,
+        "server_total_ms": 85.70560500000113,
+        "audio_seconds": 4.224,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 1,
+        "repeat": 3,
+        "client_roundtrip_ms": 718.0092499984312,
+        "synthesis_ms": 93.29025199999919,
+        "server_total_ms": 94.02823099999935,
+        "audio_seconds": 4.56,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 1,
+        "repeat": 4,
+        "client_roundtrip_ms": 495.90962499860325,
+        "synthesis_ms": 91.96828299999993,
+        "server_total_ms": 92.51880299999726,
+        "audio_seconds": 4.688,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 1,
+        "repeat": 5,
+        "client_roundtrip_ms": 506.63137499941513,
+        "synthesis_ms": 84.94890099999708,
+        "server_total_ms": 85.61121500000013,
+        "audio_seconds": 4.848,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 1,
+        "repeat": 6,
+        "client_roundtrip_ms": 501.3922920006735,
+        "synthesis_ms": 82.0623739999995,
+        "server_total_ms": 82.60894000000008,
+        "audio_seconds": 4.784,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 1,
+        "repeat": 7,
+        "client_roundtrip_ms": 1391.0187910005334,
+        "synthesis_ms": 82.24437200000168,
+        "server_total_ms": 82.77498600000044,
+        "audio_seconds": 5.2,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 1,
+        "repeat": 8,
+        "client_roundtrip_ms": 736.9063749974885,
+        "synthesis_ms": 81.67155599999987,
+        "server_total_ms": 82.12843599999786,
+        "audio_seconds": 4.496,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 1,
+        "repeat": 9,
+        "client_roundtrip_ms": 2316.739249999955,
+        "synthesis_ms": 22.23544699999991,
+        "server_total_ms": 22.472684000000243,
+        "audio_seconds": 4.784,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 2,
+        "repeat": 0,
+        "client_roundtrip_ms": 903.798374998587,
+        "synthesis_ms": 151.24803299999812,
+        "server_total_ms": 152.78004600000017,
+        "audio_seconds": 6.976,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 2,
+        "repeat": 1,
+        "client_roundtrip_ms": 773.2685419978225,
+        "synthesis_ms": 79.12077800000006,
+        "server_total_ms": 80.2035200000013,
+        "audio_seconds": 6.032,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 2,
+        "repeat": 2,
+        "client_roundtrip_ms": 826.6093329984869,
+        "synthesis_ms": 80.05338199999912,
+        "server_total_ms": 81.1169050000018,
+        "audio_seconds": 6.608,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 2,
+        "repeat": 3,
+        "client_roundtrip_ms": 763.9775419993384,
+        "synthesis_ms": 90.31137599999894,
+        "server_total_ms": 91.43953899999602,
+        "audio_seconds": 6.368,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 2,
+        "repeat": 4,
+        "client_roundtrip_ms": 722.8829590021633,
+        "synthesis_ms": 89.76061599999952,
+        "server_total_ms": 91.19218300000398,
+        "audio_seconds": 6.656,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 2,
+        "repeat": 5,
+        "client_roundtrip_ms": 730.3612920004525,
+        "synthesis_ms": 88.7031250000021,
+        "server_total_ms": 89.89042900000044,
+        "audio_seconds": 6.448,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 2,
+        "repeat": 6,
+        "client_roundtrip_ms": 722.6909580022038,
+        "synthesis_ms": 82.40268699999831,
+        "server_total_ms": 83.5209719999952,
+        "audio_seconds": 6.896,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 2,
+        "repeat": 7,
+        "client_roundtrip_ms": 733.8517079988378,
+        "synthesis_ms": 25.773997000001714,
+        "server_total_ms": 26.060905999997885,
+        "audio_seconds": 6.896,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 2,
+        "repeat": 8,
+        "client_roundtrip_ms": 738.3857499989972,
+        "synthesis_ms": 85.14452200000022,
+        "server_total_ms": 86.09439800000018,
+        "audio_seconds": 6.528,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      },
+      {
+        "text_index": 2,
+        "repeat": 9,
+        "client_roundtrip_ms": 729.9544169982255,
+        "synthesis_ms": 77.68030600000486,
+        "server_total_ms": 78.5955580000035,
+        "audio_seconds": 6.064,
+        "gpu": "NVIDIA H100 80GB HBM3"
+      }
+    ]
+  },
+  "L40S": {
+    "initial_call_ms": 12614.804625001852,
+    "initial": {
+      "synthesis_ms": 258.0814749999991,
+      "server_total_ms": 258.2502659999992,
+      "audio_seconds": 2.128,
+      "gpu": "NVIDIA L40S"
+    },
+    "rows": [
+      {
+        "text_index": 0,
+        "repeat": 0,
+        "client_roundtrip_ms": 505.7345829991391,
+        "synthesis_ms": 57.40557000000024,
+        "server_total_ms": 57.5328060000011,
+        "audio_seconds": 2.192,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 0,
+        "repeat": 1,
+        "client_roundtrip_ms": 508.79999999961,
+        "synthesis_ms": 19.219564000000133,
+        "server_total_ms": 19.355458999999797,
+        "audio_seconds": 1.952,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 0,
+        "repeat": 2,
+        "client_roundtrip_ms": 507.53637500019977,
+        "synthesis_ms": 60.919938000001395,
+        "server_total_ms": 61.03341800000095,
+        "audio_seconds": 1.904,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 0,
+        "repeat": 3,
+        "client_roundtrip_ms": 500.66104200232076,
+        "synthesis_ms": 58.08254399999946,
+        "server_total_ms": 58.217080000000365,
+        "audio_seconds": 2.352,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 0,
+        "repeat": 4,
+        "client_roundtrip_ms": 496.4436250011204,
+        "synthesis_ms": 19.051939000000573,
+        "server_total_ms": 19.1829900000009,
+        "audio_seconds": 1.952,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 0,
+        "repeat": 5,
+        "client_roundtrip_ms": 506.158084001072,
+        "synthesis_ms": 56.50996900000038,
+        "server_total_ms": 56.62528899999941,
+        "audio_seconds": 2.096,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 0,
+        "repeat": 6,
+        "client_roundtrip_ms": 633.1295419986418,
+        "synthesis_ms": 57.13031199999996,
+        "server_total_ms": 57.24790800000079,
+        "audio_seconds": 2.0,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 0,
+        "repeat": 7,
+        "client_roundtrip_ms": 558.1370420004532,
+        "synthesis_ms": 56.105749000000316,
+        "server_total_ms": 56.19688700000047,
+        "audio_seconds": 2.016,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 0,
+        "repeat": 8,
+        "client_roundtrip_ms": 548.6591250009951,
+        "synthesis_ms": 55.369248999999954,
+        "server_total_ms": 55.46174100000023,
+        "audio_seconds": 2.112,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 0,
+        "repeat": 9,
+        "client_roundtrip_ms": 520.2686659977189,
+        "synthesis_ms": 58.634258999999744,
+        "server_total_ms": 58.716466999999994,
+        "audio_seconds": 2.176,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 1,
+        "repeat": 0,
+        "client_roundtrip_ms": 772.6636660008808,
+        "synthesis_ms": 99.88863999999964,
+        "server_total_ms": 100.55954199999917,
+        "audio_seconds": 4.496,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 1,
+        "repeat": 1,
+        "client_roundtrip_ms": 688.8194589992054,
+        "synthesis_ms": 58.56977700000243,
+        "server_total_ms": 59.320851000002506,
+        "audio_seconds": 4.656,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 1,
+        "repeat": 2,
+        "client_roundtrip_ms": 565.2991250026389,
+        "synthesis_ms": 20.160326999999256,
+        "server_total_ms": 20.318068000001688,
+        "audio_seconds": 4.656,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 1,
+        "repeat": 3,
+        "client_roundtrip_ms": 767.5615000007383,
+        "synthesis_ms": 59.10565299999959,
+        "server_total_ms": 59.72184400000202,
+        "audio_seconds": 5.152,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 1,
+        "repeat": 4,
+        "client_roundtrip_ms": 564.0287089991034,
+        "synthesis_ms": 56.497281000002175,
+        "server_total_ms": 57.18916700000065,
+        "audio_seconds": 4.672,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 1,
+        "repeat": 5,
+        "client_roundtrip_ms": 560.8647080007358,
+        "synthesis_ms": 58.10849000000218,
+        "server_total_ms": 58.87151000000301,
+        "audio_seconds": 4.736,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 1,
+        "repeat": 6,
+        "client_roundtrip_ms": 631.8718330003321,
+        "synthesis_ms": 57.520663999998334,
+        "server_total_ms": 58.0279269999977,
+        "audio_seconds": 4.528,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 1,
+        "repeat": 7,
+        "client_roundtrip_ms": 500.48079100088216,
+        "synthesis_ms": 58.513297000001074,
+        "server_total_ms": 59.28380699999991,
+        "audio_seconds": 4.944,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 1,
+        "repeat": 8,
+        "client_roundtrip_ms": 494.20604099941556,
+        "synthesis_ms": 57.91011300000193,
+        "server_total_ms": 58.38532900000004,
+        "audio_seconds": 4.288,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 1,
+        "repeat": 9,
+        "client_roundtrip_ms": 493.95554100192385,
+        "synthesis_ms": 57.642808000000656,
+        "server_total_ms": 58.374617000001905,
+        "audio_seconds": 4.784,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 2,
+        "repeat": 0,
+        "client_roundtrip_ms": 726.3057090021903,
+        "synthesis_ms": 66.52634099999943,
+        "server_total_ms": 67.50177900000054,
+        "audio_seconds": 6.768,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 2,
+        "repeat": 1,
+        "client_roundtrip_ms": 773.8780420004332,
+        "synthesis_ms": 55.64335900000117,
+        "server_total_ms": 56.47426500000208,
+        "audio_seconds": 6.784,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 2,
+        "repeat": 2,
+        "client_roundtrip_ms": 780.3677500014601,
+        "synthesis_ms": 56.22805599999836,
+        "server_total_ms": 57.07487799999811,
+        "audio_seconds": 7.04,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 2,
+        "repeat": 3,
+        "client_roundtrip_ms": 746.4193339983467,
+        "synthesis_ms": 55.66206900000026,
+        "server_total_ms": 56.542235999998525,
+        "audio_seconds": 6.992,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 2,
+        "repeat": 4,
+        "client_roundtrip_ms": 741.3633749965811,
+        "synthesis_ms": 56.827992999998855,
+        "server_total_ms": 57.849186999998636,
+        "audio_seconds": 7.2,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 2,
+        "repeat": 5,
+        "client_roundtrip_ms": 735.5157079982746,
+        "synthesis_ms": 56.587350000000924,
+        "server_total_ms": 57.467936000001885,
+        "audio_seconds": 6.56,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 2,
+        "repeat": 6,
+        "client_roundtrip_ms": 727.4500830026227,
+        "synthesis_ms": 56.22199999999822,
+        "server_total_ms": 57.19069099999885,
+        "audio_seconds": 6.4,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 2,
+        "repeat": 7,
+        "client_roundtrip_ms": 747.2439580014907,
+        "synthesis_ms": 56.14557600000225,
+        "server_total_ms": 57.03413800000234,
+        "audio_seconds": 6.352,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 2,
+        "repeat": 8,
+        "client_roundtrip_ms": 804.4772909997846,
+        "synthesis_ms": 58.18177700000149,
+        "server_total_ms": 59.06856800000071,
+        "audio_seconds": 6.928,
+        "gpu": "NVIDIA L40S"
+      },
+      {
+        "text_index": 2,
+        "repeat": 9,
+        "client_roundtrip_ms": 733.0821249997825,
+        "synthesis_ms": 55.74934899999917,
+        "server_total_ms": 56.78105299999814,
+        "audio_seconds": 7.264,
+        "gpu": "NVIDIA L40S"
+      }
+    ]
+  }
+}

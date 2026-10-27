@@ -1,0 +1,10 @@
+2026-10-27 19:27:54+08:00 Creating GPU memory snapshot for Function.
+2026-10-27 19:27:57+08:00 MODEL_INIT snapshot_id=e1830ed4-acc5-4cc7-8fe1-c3efa4dbb196
+2026-10-27 19:28:10+08:00 CONTAINER_READY snapshot_id=e1830ed4-acc5-4cc7-8fe1-c3efa4dbb196 boot_id=a64198bc-d5e6-4bb3-84a1-4f3ab50773b1
+2026-10-27 19:28:48+08:00 Creating GPU memory snapshot for Function.
+2026-10-27 19:28:50+08:00 MODEL_INIT snapshot_id=7736cddd-d339-40e4-89c7-2124f913fbaf
+2026-10-27 19:28:58+08:00 CONTAINER_READY snapshot_id=7736cddd-d339-40e4-89c7-2124f913fbaf boot_id=3afb1035-f099-4b2f-860a-8428dd7767fd
+2026-10-27 19:30:03+08:00 Restoring Function from memory snapshot.
+2026-10-27 19:30:04+08:00 CONTAINER_READY snapshot_id=7736cddd-d339-40e4-89c7-2124f913fbaf boot_id=29b04a6b-80e8-4d4e-8390-15cb1530e845
+2026-10-27 19:30:42+08:00 Restoring Function from memory snapshot.
+2026-10-27 19:30:43+08:00 CONTAINER_READY snapshot_id=7736cddd-d339-40e4-89c7-2124f913fbaf boot_id=3379a180-257d-4387-b998-f1cab6429bdc
