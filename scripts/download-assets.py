@@ -3,6 +3,8 @@ import concurrent.futures, pathlib, urllib.request, zipfile, shutil
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 DEST=ROOT/'web/assets'
 files={
+'models/Customer.gltf':'https://raw.githubusercontent.com/agentkaerf/FreeModels/main/Ultimate%20Modular%20Women%20-%20April%202022/Individual%20Characters/glTF/Medieval.gltf',
+'licenses/quaternius-women.txt':'https://raw.githubusercontent.com/agentkaerf/FreeModels/main/Ultimate%20Modular%20Women%20-%20April%202022/License.txt',
 'models/Husky.gltf':'https://raw.githubusercontent.com/agentkaerf/FreeModels/main/Ultimate%20Animated%20Animals%20-%20July%202021/glTF/Husky.gltf',
 'models/sheep.glb':'https://www.innerscene.com/api/library/low-poly-farm-sheep-91c0e0b5/download',
 'licenses/quaternius-animals.txt':'https://raw.githubusercontent.com/agentkaerf/FreeModels/main/Ultimate%20Animated%20Animals%20-%20July%202021/License.txt',

@@ -9,7 +9,8 @@ Meta hackathon demo players; longer-term target is a fantasy VR game.
 ## Product Purpose
 Explore how natural speech supports both NPC dialogue and game actions. The farm is a fantasy prototype setting: Theo offers work, sells chickens, and lends Moss for sheep herding.
 ## Capabilities and Constraints
-- Visible downloaded adventurer, animated farmer and sheepdog, chickens and sheep.
+- Visible downloaded adventurer, animated farmer, female customer Mira, sheepdog, chickens and sheep.
+- Mira is another chicken customer. She directs requests for chicken sellers or available work to Theo; she cannot sell birds or assign jobs.
 - Ask Theo for help, choose manual chicken catching or dog-assisted sheep gathering.
 - Give Moss gather sheep, follow me and stay instructions.
 - Buy chickens by spoken/typed quantity; Theo quotes prices and refuses free requests angrily.

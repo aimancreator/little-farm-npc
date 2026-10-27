@@ -5,6 +5,11 @@
     "sha256": "21f7a61afb6bd6cef6961490c367594e3c2fc01ec1f041662131172ce763063e"
   },
   {
+    "file": "web/assets/models/Customer.gltf",
+    "bytes": 3206051,
+    "sha256": "32c3cd6d4e59bd1f433bc5eeca788b1430399ef15dfd2e0fb4a038a967c0c293"
+  },
+  {
     "file": "web/assets/models/Farmer.gltf",
     "bytes": 2998119,
     "sha256": "46d3e85fa8d848ee479ab8e4672c16724ee4ea51f3af5733705a153937f93555"

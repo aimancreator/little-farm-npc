@@ -42,3 +42,7 @@ The original Quaternius farm-building downloads were also quota-blocked. They ar
 ## Sheepdog and sheep update
 
 Moss uses `Husky.gltf` from Quaternius Ultimate Animated Animals (July 2021), CC0, with its included Idle and Walk clips. Downloaded from the same public FreeModels mirror; the license is saved at `web/assets/licenses/quaternius-animals.txt`. Sheep use [Innerscene’s original CC0 sheep](https://www.innerscene.com/tools/library/3d-parts/low-poly-farm-sheep-91c0e0b5). Herding motion is game code acting on these downloaded meshes.
+
+## Mira, the customer
+
+`web/assets/models/Customer.gltf` is the original `Medieval.gltf` character from [Quaternius Ultimate Modular Women](https://quaternius.com/packs/ultimatemodularwomen.html), downloaded through the public FreeModels mirror. The original pack page declares CC0. The mirror's included license is preserved verbatim at `web/assets/licenses/quaternius-women.txt` (its header says Males, as supplied; the pack page independently confirms the women's pack license). Mira uses its included Idle and Interact animations. No custom model was generated.

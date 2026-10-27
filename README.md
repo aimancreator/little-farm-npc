@@ -1,6 +1,6 @@
 # Little Farm
 
-A Three.js fantasy/VR interaction prototype: a visible adventurer, farmer dialogue, a chicken shop, manual chicken catching, and a commandable sheepdog. Downloaded CC0 assets throughout.
+A Three.js fantasy/VR interaction prototype: a visible adventurer, farmer and customer dialogue, a chicken shop, manual chicken catching, and a commandable sheepdog. Downloaded CC0 assets throughout.
 
 ## Run locally
 
@@ -68,3 +68,9 @@ node scripts/validate-artifact.mjs
 ```
 
 The generated artifact contains the Worker and hosting manifest, with locally bundled assets. Use the Sites source workflow to package and deploy the exact pushed commit. Existing private access is preserved.
+
+## Mira, a fellow customer
+
+Mira stands on the farm path. Click her model/name to approach, or select **Mira the customer** in the speech panel once nearby. Ask **“Where can I buy chicken?”** or **“Is there any free job I can do?”** She refers both questions to Theo beside the barn. Theo's name and ground marker are highlighted, and **Walk to Farmer Theo** takes the player to him and opens his conversation.
+
+Mira is a shopper, not a vendor or quest giver: talking to her never spends coins, purchases chickens, or starts a job. Her Muse persona and history are separate from Theo's. Typed preview replies work without credentials; voice, live Muse and optional MMS use the same server configuration as the other NPC.
